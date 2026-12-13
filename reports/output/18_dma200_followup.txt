@@ -1,0 +1,22 @@
+# research/18_dma200_followup.py
+# run on Batu's Mac, 13 Dec 2026, at commit 2c51d35 (code of PR #13); data: FRED NASDAQCOM (same file as the development run), Yahoo replication cache
+# live market data: not covered by research/reproduce.py --check (see its docstring)
+# ---
+
+== holdout, Nasdaq Composite, variant N=3 higher_lows=False k=10
+  Nasdaq      2016-07-01..2026-12-11  rule sharpe 1.072 cagr 16.25% maxdd -20.7% in_mkt 80% trades 48 | buy&hold sharpe 0.796 cagr 16.40% maxdd -36.4% | control p95 0.926 mean 0.698
+  deflated Sharpe (13 trials): 0.957
+  [PASS] 1 sharpe > buy&hold and DSR > 0.5
+  [PASS] 2 maxdd at least 30% smaller
+  [PASS] 3 beats random-timing p95
+VARIANT PASSES (holdout)
+
+holdout split (no selection):
+  Nasdaq      2016-07-01..2019-12-31  rule sharpe 1.451 cagr 18.92% maxdd -10.2% in_mkt 89% trades 7 | buy&hold sharpe 1.219 cagr 19.27% maxdd -23.6% | control p95 1.430 mean 1.121
+  Nasdaq      2020-01-02..2026-12-11  rule sharpe 0.936 cagr 14.92% maxdd -20.7% in_mkt 75% trades 41 | buy&hold sharpe 0.686 cagr 14.97% maxdd -36.4% | control p95 0.898 mean 0.572
+
+other markets, same variant, same holdout window (no selection):
+  S&P 500     2016-07-01..2026-12-11  rule sharpe 0.768 cagr 8.72% maxdd -26.2% in_mkt 83% trades 65 | buy&hold sharpe 0.737 cagr 12.35% maxdd -33.9% | control p95 0.874 mean 0.655
+  DAX         2016-07-01..2026-12-11  rule sharpe 0.451 cagr 4.96% maxdd -23.2% in_mkt 73% trades 63 | buy&hold sharpe 0.597 cagr 9.56% maxdd -38.8% | control p95 0.752 mean 0.477
+  Nikkei 225  2016-07-01..2026-12-11  rule sharpe 0.179 cagr 1.61% maxdd -39.0% in_mkt 75% trades 80 | buy&hold sharpe 0.712 cagr 13.78% maxdd -31.8% | control p95 0.791 mean 0.570
+  FTSE 100    2016-07-01..2026-12-11  rule sharpe -0.085 cagr -1.36% maxdd -35.3% in_mkt 75% trades 71 | buy&hold sharpe 0.404 cagr 4.95% maxdd -36.6% | control p95 0.579 mean 0.295
