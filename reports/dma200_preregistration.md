@@ -82,3 +82,4 @@ So no test can promise zero overfitting. What this design can promise is that no
 ## Changelog
 
 - 12 Dec 2026: exit rule chosen by me (close below the last known swing low) from five options, before any data was downloaded.
+- 13 Dec 2026: development run on my Mac (output `reports/output/17_dma200_rule.txt`, log commit 3a08087). Primary fails checks 1 and 3; holdout stays closed. Result in note 09.
