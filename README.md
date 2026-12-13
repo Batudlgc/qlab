@@ -124,6 +124,7 @@ Numbers below are the current output of the scripts named, regenerated September
 | Latency (`07`) | the same maker at the same latency took **59.9%** of flow in one field and **5.0%** in another; no markout ladder survives its own error bars |
 | SMC model, 16 pre-registered variants (`15`) | all lose after costs on BTC and ETH, 2018–2025: best **−0.148R** per trade; gross **−0.21R to +0.12R**, none beats its random-entry control. Holdout not opened |
 | My own 200-day-average rule, 12 pre-registered variants (`17`) | primary fails: Sharpe **0.407** vs buy and hold **0.540**, below random-timing p95 **0.521**; max drawdown **−53%** vs **−78%**. Holdout not opened |
+| Follow-up: no-higher-lows variant on the 2016–2026 holdout (`18`) | **passes** on the Nasdaq: Sharpe **1.072** vs **0.796**, random p95 **0.926**, max drawdown **−21%** vs **−36%**, same CAGR. Fails on S&P, DAX, Nikkei, FTSE |
 | Prosperity sweep, 48 configs (`10`) | champion **2,968** against dispersion **605**; loses **4.7%** out of sample and stays profitable across four regimes |
 
 The first row is the point of the repository. A 0.910 out-of-sample Sharpe looks like a result until you count the 66 attempts it took to find it and the 0.659 dispersion they scattered across; deflated, it is 0.052, which is nothing.
@@ -139,6 +140,7 @@ The last row is the control on that control: the same procedure applied where an
 - [`note_05_latency.md`](reports/note_05_latency.md) — latency is a position relative to competitors, not a quantity with a price. Includes a retracted trend from an earlier draft.
 - [`note_06_survivorship.md`](reports/note_06_survivorship.md) — index removals with no retrievable price history are the acquisitions and the failures. The data source deletes exactly the observations that cause the bias — and deleted one more between the August and September runs.
 - [`note_09_my_own_rule.md`](reports/note_09_my_own_rule.md) — I tested the buy rule from my own blog post. It cuts drawdowns, costs about 5 points of annual return, and its timing is indistinguishable from luck.
+- [`note_10_holdout.md`](reports/note_10_holdout.md) — The variant picked after note 09 passed its pre-registered holdout test on the Nasdaq and failed on four other markets: a drawdown filter for one index, not an edge.
 - [`note_07_prosperity_harness.md`](reports/note_07_prosperity_harness.md) — the same selection discipline applied to a case where the edge is real.
 - [`note_08_smc_preregistered.md`](reports/note_08_smc_preregistered.md) — the ICT "2022 model", pre-registered before the data was downloaded and rejected: the entries time the market no better than random minutes, and the tight stop makes every trade expensive.
 

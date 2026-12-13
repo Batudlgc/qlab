@@ -45,3 +45,7 @@ All of note 09's, plus one more: I have seen the general shape of 2016–2026 as
 ## Script
 
 `research/18_dma200_followup.py` runs exactly this, prints the tables and logs the result to `reports/research_log.jsonl`. It has no options that change the rule.
+
+## Changelog
+
+- 13 Dec 2026: holdout run on Batu's Mac (commit adc9728): passes all three checks on the Nasdaq, fails on the four other markets. Write-up: `reports/note_10_holdout.md`.

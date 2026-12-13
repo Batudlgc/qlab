@@ -1,5 +1,5 @@
 # research/05_queue_competition.py
-# commit dc826a85076f7ff6b2e0b685576180cfbec295ce
+# commit adc97281c20336e27c53f6524bf4c2c9e9382375
 # python 3.13.18, numpy 2.5.3, pandas 3.0.5
 # Regenerate with: python3 research/reproduce.py
 # ---
