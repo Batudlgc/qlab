@@ -1,0 +1,39 @@
+# research/17_dma200_rule.py --replicate
+# run on Batu's Mac, 13 Dec 2026, at commit d2a8f0b (code of PR #11); data: FRED NASDAQCOM (downloaded 13 Dec 2026), Yahoo for replication
+# live market data: not covered by research/reproduce.py --check (see its docstring)
+# ---
+
+== development: 1971-11-18 .. 2015-12-31 (11130 days)
+buy and hold: sharpe 0.540  cagr 9.18%  maxdd -77.9%
+ N    HL  k  sharpe  cagr  maxdd  in_mkt  trades  ctrl_p95  ctrl_mean   dsr
+ 1 False  5   0.542 0.063 -0.645   0.669     537     0.562      0.371 0.988
+ 1 False 10   0.675 0.084 -0.554   0.692     374     0.561      0.395 0.999
+ 1  True  5   0.344 0.033 -0.564   0.493     393     0.534      0.319 0.830
+ 1  True 10   0.531 0.056 -0.437   0.545     329     0.566      0.348 0.985
+ 3 False  5   0.591 0.068 -0.610   0.644     512     0.551      0.365 0.995
+ 3 False 10   0.718 0.087 -0.497   0.667     341     0.589      0.399 1.000
+ 3  True  5   0.407 0.040 -0.534   0.478     381     0.521      0.315 0.914
+ 3  True 10   0.509 0.053 -0.434   0.533     302     0.597      0.358 0.979
+ 5 False  5   0.598 0.068 -0.553   0.624     505     0.552      0.359 0.995
+ 5 False 10   0.704 0.084 -0.465   0.648     329     0.585      0.393 1.000
+ 5  True  5   0.457 0.045 -0.416   0.467     373     0.534      0.314 0.954
+ 5  True 10   0.440 0.044 -0.431   0.503     291     0.567      0.344 0.943
+
+primary N=3 HL=True k=5:
+  [FAIL] 1 sharpe > buy&hold and DSR > 0.5
+  [PASS] 2 maxdd at least 30% smaller
+  [FAIL] 3 beats random-timing p95
+PRIMARY FAILS (development)
+
+primary by decade (stability, no selection):
+  1970s  rule sharpe -0.435  maxdd  -36.8%   buy&hold sharpe  0.450  maxdd  -59.9%
+  1980s  rule sharpe  0.807  maxdd  -24.7%   buy&hold sharpe  0.884  maxdd  -35.9%
+  1990s  rule sharpe  0.989  maxdd  -17.1%   buy&hold sharpe  1.328  maxdd  -30.7%
+  2000s  rule sharpe  0.078  maxdd  -53.4%   buy&hold sharpe -0.034  maxdd  -77.9%
+  2010s  rule sharpe  0.236  maxdd  -15.8%   buy&hold sharpe  0.835  maxdd  -18.7%
+
+== replication: primary variant only, full history, no re-tuning
+  S&P 500     1928-10-24..2026-12-11  rule sharpe 0.256 maxdd -48.7% | buy&hold sharpe 0.407 maxdd -86.2% | control p95 0.335
+  DAX         1988-10-17..2026-12-11  rule sharpe 0.292 maxdd -39.7% | buy&hold sharpe 0.468 maxdd -72.7% | control p95 0.467
+  Nikkei 225  1965-10-28..2026-12-11  rule sharpe 0.371 maxdd -40.6% | buy&hold sharpe 0.416 maxdd -81.9% | control p95 0.396
+  FTSE 100    1984-10-16..2026-12-11  rule sharpe -0.065 maxdd -70.7% | buy&hold sharpe 0.398 maxdd -52.6% | control p95 0.379
