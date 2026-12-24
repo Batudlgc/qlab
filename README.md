@@ -116,7 +116,7 @@ Numbers below are the current output of the scripts named, regenerated September
 
 | | |
 |---|---|
-| Momentum sweep, 66 configs (`02`) | best OOS Sharpe **0.910**, median **−0.630**, dispersion **0.659** → deflated Sharpe **0.052**. No edge. |
+| Three-family sweep, 66 configs (`02`): 18 momentum, 24 reversal, 24 low volatility | best OOS Sharpe **0.910**, median **−0.630**, dispersion **0.659**. Confidence in a real edge: PSR **0.988** alone → deflated Sharpe ratio **0.052** over all 66 trials. No edge. |
 | Survivorship (`08`) | removed index members underperformed SPY by **−46.2%** over the 12 months before removal (t = −15.05, n = 56); adding them to the universe cuts Sharpe from **0.805 to 0.749** |
 | Adverse selection (`04`) | maker markout **−0.639/unit** against informed flow, **+0.586/unit** against uninformed, at 70% informed intensity |
 | Price priority (`05`) | two ticks inside takes **93.1%** of flow and **+373** PnL — of which **169.8** of **542.8** gross spread capture is returned as inventory PnL |
@@ -127,13 +127,13 @@ Numbers below are the current output of the scripts named, regenerated September
 | Follow-up: no-higher-lows variant on the 2016–2026 holdout (`18`) | **passes** on the Nasdaq: Sharpe **1.072** vs **0.796**, random p95 **0.926**, max drawdown **−21%** vs **−36%**, same CAGR. Fails on S&P, DAX, Nikkei, FTSE |
 | Prosperity sweep, 48 configs (`10`) | champion **2,968** against dispersion **605**; loses **4.7%** out of sample and stays profitable across four regimes |
 
-The first row is the point of the repository. A 0.910 out-of-sample Sharpe looks like a result until you count the 66 attempts it took to find it and the 0.659 dispersion they scattered across; deflated, it is 0.052, which is nothing.
+The first row is the point of the repository. A 0.910 out-of-sample Sharpe looks like a result until you count the 66 attempts it took to find it and the 0.659 dispersion they scattered across; judged alone it gives 99% confidence in a real edge (PSR 0.988), and counted as the best of 66 it gives 5% (deflated Sharpe ratio 0.052). Both are probabilities, not Sharpe ratios.
 
 The last row is the control on that control: the same procedure applied where an effect is real does not reject it. A method that rejects everything is not rigour, it is a broken instrument.
 
 ## Research notes
 
-- [`note_01_multiple_testing.md`](reports/note_01_multiple_testing.md) — a 0.91 Sharpe that deflates to 0.052 once you count the 66 attempts it took to find it.
+- [`note_01_multiple_testing.md`](reports/note_01_multiple_testing.md) — a 0.91 Sharpe whose confidence of a real edge falls from 99% to 5% once you count the 66 attempts it took to find it.
 - [`note_02_adverse_selection.md`](reports/note_02_adverse_selection.md) — building the order book, and the two measurement failures that preceded a usable number.
 - [`note_03_queue_competition.md`](reports/note_03_queue_competition.md) — what two ticks of price improvement buy, and how a plausible-looking control parameter silently became the dominant variable. Revised: the original headline did not survive a change to the engine.
 - [`note_04_staleness_and_fees.md`](reports/note_04_staleness_and_fees.md) — the null result from note 03, explained and then confirmed: quote staleness is a tail exposure, not a running cost. Also: a maker that is unprofitable at zero rebate and profitable at 2 bps, having changed nothing.
